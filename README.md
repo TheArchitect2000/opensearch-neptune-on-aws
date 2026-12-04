@@ -7,7 +7,7 @@ Amazon OpenSearch finds relevant passages. Amazon Neptune follows relationships.
 | Folder | What is in it |
 |---|---|
 | `documents/` | The five files for the S3 bucket (Step 0) |
-| `lab/` | IAM policies, the OpenSearch access policy, `os_signed.py`, `connector.json`, `model.json`, the Dev Tools steps and the Neptune notebook cells |
+| `lab/` | The Dev Tools steps and the Neptune notebook cells. (`os_signed.py`, `connector.json`, `model.json` and the IAM/access-policy JSON files are an optional CloudShell alternative to the CloudFormation step.) |
 | `slides/` | The lecture slides as PDF |
 
 ## The documents
@@ -24,16 +24,12 @@ The four PDFs are ICH guidelines, © ICH, downloaded from https://database.ich.o
 
 ## Steps
 
-1. IAM: create the role `cs446-opensearch-bedrock` with `lab/iam_trust_policy.json` and the inline policy `lab/iam_permission_policy.json`.
-2. S3: create a bucket `cs446-regdocs-yourname` in us-east-1 and upload the five files in `documents/`.
-3. OpenSearch: create the domain `cs446-search` (see the slides), with `lab/opensearch_access_policy.json`.
-4. CloudShell: upload `lab/os_signed.py`, `lab/connector.json` and `lab/model.json`, put in your endpoint and account ID, then run:
-   ```bash
-   python3 os_signed.py POST /_plugins/_ml/connectors/_create connector.json
-   python3 os_signed.py POST '/_plugins/_ml/models/_register?deploy=true' model.json
-   ```
-5. OpenSearch Dashboards → Dev Tools: run the requests in `lab/opensearch_devtools_steps.txt` with your model id.
-6. Neptune: create the database `cs446-graph` and a notebook, then run the cells in `lab/neptune_notebook_cells.txt`.
-7. Bedrock: create a Knowledge Base with Neptune Analytics (GraphRAG) on your S3 bucket, sync, and test it.
+1. S3: create a bucket `cs446-regdocs-yourname` in us-east-1 and upload the five files in `documents/`.
+2. Bedrock: Knowledge Bases → arrow next to Create Managed KB → Unstructured Vector Store KB. Use your S3 bucket, Titan Text Embeddings V2, and Amazon Neptune Analytics (GraphRAG). Sync, then test it.
+3. OpenSearch: create the domain `cs446-search` (Standard create, see the slides). Turn on fine-grained access control with a master user (`cs446-admin` and your own password). Access policy: Only use fine-grained access control.
+4. OpenSearch Dashboards (log in as the master user) → Security → Roles → `ml_full_access` → Manage mapping → Backend role `arn:aws:iam::YOUR-ACCOUNT-ID:role/LambdaInvokeOpenSearchMLCommonsRole` → Map.
+5. OpenSearch console → Integrations → Amazon Titan Text Embeddings through Amazon Bedrock → Configure public domain. In CloudFormation: your endpoint with `https://`, Model `amazon.titan-embed-text-v2:0` (the default is v1), acknowledge IAM, Create stack. Copy `ModelId` from the Outputs tab.
+6. Dashboards → Dev Tools: run the requests in `lab/opensearch_devtools_steps.txt` with your ModelId.
+7. Neptune: create the database `cs446-graph` and a notebook, then run the cells in `lab/neptune_notebook_cells.txt`.
 
-Delete everything after the lab: OpenSearch, Neptune, the notebook, the Knowledge Base and its Neptune Analytics graph bill by the hour.
+Delete everything after the lab: OpenSearch, Neptune, the notebook, the Knowledge Base and its Neptune Analytics graph bill by the hour. Delete the CloudFormation stack too.

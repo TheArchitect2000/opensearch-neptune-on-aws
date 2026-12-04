@@ -1,6 +1,6 @@
 # OpenSearch Dashboards -> Dev Tools -> Console.
 # Paste one request at a time, put the cursor in it, and press Ctrl/Cmd + Enter.
-# Replace PASTE-YOUR-MODEL-ID-HERE with the model_id you got in CloudShell.
+# Replace PASTE-YOUR-MODEL-ID-HERE with the ModelId from the CloudFormation stack Outputs tab.
 
 # ---- Step 1: the ingest pipeline
 PUT _ingest/pipeline/embed-pipe
