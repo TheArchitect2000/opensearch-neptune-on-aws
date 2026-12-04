@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    { "Effect": "Allow",
+      "Principal": { "AWS": "arn:aws:iam::YOUR-ACCOUNT-ID:user/YOUR-IAM-USER" },
+      "Action": "es:*",
+      "Resource": "arn:aws:es:us-east-1:YOUR-ACCOUNT-ID:domain/cs446-search/*" },
+    { "Effect": "Allow",
+      "Principal": { "AWS": "*" },
+      "Action": "es:ESHttp*",
+      "Resource": "arn:aws:es:us-east-1:YOUR-ACCOUNT-ID:domain/cs446-search/*",
+      "Condition": { "IpAddress": { "aws:SourceIp": "YOUR-IP-ADDRESS/32" } } }
+  ]
+}

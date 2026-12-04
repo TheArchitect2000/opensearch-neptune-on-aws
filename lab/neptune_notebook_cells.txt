@@ -1,0 +1,30 @@
+# Neptune notebook (Jupyter or JupyterLab). One cell per block. Each cell starts with %%oc (openCypher).
+
+# ---- Cell 1: load the graph (run it once; running it twice makes a second copy)
+%%oc
+CREATE (p:Product {name: 'Tablet X'}),
+       (r1:Requirement {title: 'Long-term and accelerated stability testing'}),
+       (r2:Requirement {title: 'Photostability testing'}),
+       (r3:Requirement {title: 'Shelf life from stability data'}),
+       (g1:Guideline {code: 'ICH Q1A(R2)', year: 2003}),
+       (g2:Guideline {code: 'ICH Q1B', year: 1996}),
+       (g3:Guideline {code: 'ICH Q1E', year: 2003}),
+       (q1:Guideline {code: 'ICH Q1', year: 2026}),
+       (p)-[:SUBJECT_TO]->(r1), (p)-[:SUBJECT_TO]->(r2), (p)-[:SUBJECT_TO]->(r3),
+       (r1)-[:FROM]->(g1), (r2)-[:FROM]->(g2), (r3)-[:FROM]->(g3),
+       (g1)-[:REPLACED_BY]->(q1), (g2)-[:REPLACED_BY]->(q1), (g3)-[:REPLACED_BY]->(q1)
+
+# ---- Cell 2: ask the question
+%%oc
+MATCH (p:Product {name: 'Tablet X'})-[:SUBJECT_TO]->(r:Requirement)
+      -[:FROM]->(g:Guideline)-[:REPLACED_BY]->(newer:Guideline)
+RETURN r.title, g.code, newer.code
+
+# ---- Cell 3: see the graph (open the Graph tab of the result)
+%%oc -d code -de title -l 30
+MATCH path = (p:Product {name: 'Tablet X'})-[*1..3]->(g:Guideline)
+RETURN path
+
+# ---- To start again: delete everything
+%%oc
+MATCH (n) DETACH DELETE n

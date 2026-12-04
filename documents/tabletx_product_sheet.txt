@@ -1,0 +1,17 @@
+PRODUCT SHEET - TABLET X (fictional product, made for a CS446 class exercise)
+
+Product: Tablet X 50 mg film-coated tablet
+Drug substance: compound X (fictional)
+Packaging: HDPE bottle with desiccant, 30 tablets
+Intended markets: United States, European Union, Japan (Climatic Zones I and II)
+
+Stability programme (written in 2024)
+- Long-term study: 25 C / 60% RH, testing every 3 months in the first year,
+  every 6 months in the second year, then once a year. Basis: ICH Q1A(R2).
+- Accelerated study: 40 C / 75% RH for 6 months, testing at 0, 3 and 6 months. Basis: ICH Q1A(R2).
+- Photostability: one batch exposed to light as described in ICH Q1B.
+- Shelf life proposal: 24 months, using the statistical evaluation in ICH Q1E.
+
+Open question for the regulatory team
+- The programme cites ICH Q1A(R2), Q1B and Q1E. Check whether these guidelines
+  are still current before the next submission.

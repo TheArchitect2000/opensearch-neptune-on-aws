@@ -1,0 +1,155 @@
+# OpenSearch Dashboards -> Dev Tools -> Console.
+# Paste one request at a time, put the cursor in it, and press Ctrl/Cmd + Enter.
+# Replace PASTE-YOUR-MODEL-ID-HERE with the model_id you got in CloudShell.
+
+# ---- Step 1: the ingest pipeline
+PUT _ingest/pipeline/embed-pipe
+{
+  "description": "Create an embedding for each passage with Bedrock Titan V2",
+  "processors": [
+    {
+      "text_embedding": {
+        "model_id": "PASTE-YOUR-MODEL-ID-HERE",
+        "field_map": { "text": "embedding" }
+      }
+    }
+  ]
+}
+
+# ---- Step 2: the index
+PUT guidelines
+{
+  "settings": {
+    "index.knn": true,
+    "default_pipeline": "embed-pipe"
+  },
+  "mappings": {
+    "properties": {
+      "source":    { "type": "keyword" },
+      "text":      { "type": "text" },
+      "embedding": { "type": "knn_vector", "dimension": 1024 }
+    }
+  }
+}
+
+# ---- Step 3: load the 26 passages (no vectors: the pipeline makes them)
+POST _bulk
+{"index": {"_index": "guidelines"}}
+{"source": "Q1B", "text": "B. Light Sources The light sources described below may be used for photostability testing. The applicant should either maintain an appropriate control of temperature to minimize the effect of localized temperature changes or include a dark control in the same environment unless otherwise justified. For both options 1 and 2, a pharmaceutical manufacturer/applicant may rely on the spectral distribution specification of the light source manufacturer. Option 1 Any light source that is designed to produce an output similar to the D65/ID65 emission standard such as an artificial daylight fluorescent lamp combining visible and ultraviolet (UV) outputs, xenon, or metal halide lamp. D65 is the internationally recognized standard for outdoor daylight as defined in ISO 10977 (1993). ID65 is the equivalent indoor indirect daylight standard. For a light source emitting significant radiation below 320 nm, an appropriate filter(s) may be fitted to eliminate such radiation. Option 2 For option 2 the same sample should be exposed to both the cool white fluorescent and near ultraviolet lamp. 1. A cool white fluorescent lamp designed to produce an output similar to that specified in ISO 10977(1993) ;"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1B", "text": "1. GENERAL The ICH Harmonized Tripartite Guideline covering the Stability Testing of New Drug Substances and Products (hereafter referred to as the Parent Guideline) notes that light testing should be an integral part of stress testing. This document is an annex to the Parent Guideline and addresses the recommendations for photostability testing. A. Preamble The intrinsic photostability characteristics of new drug substances and products should be evaluated to demonstrate that, as appropriate, light exposure does not result in unacceptable change. Normally, photostability testing is carried out on a single batch of material selected as described under Selection of Batches in the Parent Guideline. Under some circumstances these studies should be repeated if certain variations and changes are made to the product (e.g., formulation, packaging). Whether these studies should be repeated depends on the photostability characteristics determined at the time of initial filing and the type of variation and/or change made. The guideline primarily addresses the generation of photostability information for submission in Registration Applications for new molecular entities and associated drug pr"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1A(R2)", "text": "Stability studies should be performed on each individual strength and container size of the drug product unless bracketing or matrixing is applied. Other supporting data can be provided. 2.2.4. Container Closure System Stability testing should be conducted on the dosage form packaged in the container closure system proposed for marketing (including, as appropriate, any secondary packaging and container label). Any available studies carried out on the drug product outside its immediate container or in other packaging materials can form a useful part of the stress testing of the dosage form or can be considered as supporting information, respectively. 2.2.5. Specification Specification, which is a list of tests, reference to analytical procedures, and proposed acceptance criteria, including the concept of different acceptance criteria for release and shelf life specifications, is addressed in ICH Q6A and Q6B. In addition, specification for degradation products in a drug product is addressed in Q3B. Stability studies should include testing of those attributes of the drug product that are susceptible to change during storage and are likely to influence quality, safety, and/or efficacy."}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1A(R2)", "text": "2.1.6. Testing Frequency For long term studies, frequency of testing should be sufficient to establish the stability profile of the drug substance. For drug substances with a proposed re-test period of at least 12 months, the frequency of testing at the long term storage condition should normally be every 3 months over the first year, every 6 months over the second year, and annually thereafter through the proposed re-test period. At the accelerated storage condition, a minimum of three time points, including the initial and final time points (e.g., 0, 3, and 6 months), from a 6-month study is recommended. Where an expectation (based on development experience) exists that results from accelerated studies are likely to approach significant change criteria, increased testing should be conducted either by adding samples at the final time point or by including a fourth time point in the study design. When testing at the intermediate storage condition is called for as a result of significant change at the accelerated storage condition, a minimum of four time points, including the initial and final time points (e.g., 0, 6, 9, 12 months), from a 12month study is recommended. 2.1.7. Storag"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1A(R2)", "text": "3. 30°C ± 2°C/35% RH ± 5% RH has been added as a suitable alternative longterm storage condition to 25°C ± 2°C/40% RH ± 5% and the corresponding example for the ratio of water-loss rates has been included in the following section: "}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1A(R2)", "text": "**If 30°C  2°C/65% RH  5% RH is the long-term condition, there is no intermediate condition. If long-term studies are conducted at 25°C ± 2°C/60% RH ± 5% RH and “significant change” occurs at any time during 6 months’ testing at the accelerated storage condition, additional testing at the intermediate storage condition should be conducted and evaluated against significant change criteria. Testing at the intermediate storage condition should include all tests, unless otherwise justified. The initial application should include a minimum of 6 months’ data from a 12-month study at the intermediate storage condition. “Significant change” for a drug substance is defined as failure to meet its specification. 2.1.7.2. Drug substances intended for storage in a refrigerator Study"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1A(R2)", "text": "For drug substances intended for storage in a freezer, the re-test period should be based on the real time data obtained at the long term storage condition. In the absence of an accelerated storage condition for drug substances intended to be stored in a freezer, testing on a single batch at an elevated temperature (e.g., 5°C ± 3°C or 25°C ± 2°C) for an appropriate time period should be conducted to address the effect of short term excursions outside the proposed label storage condition, e.g., during shipping or handling. 4"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1A(R2)", "text": "Failure to meet the acceptance criteria for appearance, physical attributes, and functionality test (e.g., color, phase separation, resuspendibility, caking, hardness, dose delivery per actuation); however, some changes in physical attributes (e.g., softening of suppositories, melting of creams) may be expected under accelerated conditions;"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1A(R2)", "text": "For drug products intended for storage in a freezer, the shelf life should be based on the real time data obtained at the long term storage condition. In the absence of an accelerated storage condition for drug products intended to be stored in a freezer, testing on a single batch at an elevated temperature (e.g., 5°C ± 3°C or 25°C ± 2°C) for an appropriate time period should be conducted to address the effect of short term excursions outside the proposed label storage condition. 11"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1A(R2)", "text": "2.2.7.6. Drug products intended for storage below -20°C Drug products intended for storage below -20°C should be treated on a case-by-case basis. 2.2.8. Stability Commitment When available long term stability data on primary batches do not cover the proposed shelf life granted at the time of approval, a commitment should be made to continue the stability studies post approval in order to firmly establish the shelf life. Where the submission includes long term stability data from three production batches covering the proposed shelf life, a post approval commitment is considered unnecessary. Otherwise, one of the following commitments should be made: 1."}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1B", "text": "PHOTOSTABILITY TESTING OF NEW DRUG SUBSTANCES AND PRODUCTS ICH Harmonised Tripartite Guideline Having reached Step 4 of the ICH Process at the ICH Steering Committee meeting on 6 November 1996, this guideline is recommended for adoption to the three regulatory parties to ICH TABLE OF CONTENTS"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1B", "text": "6. REFERENCES Quinine Actinometry as a method for calibrating ultraviolet radiation intensity in light-stability testing of pharmaceuticals. Yoshioka S. et al., Drug Development and Industrial Pharmacy, 20 (13), 2049 - 2062 (1994)."}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1E", "text": "2.1 General Principles The design and execution of formal stability studies should follow the principles outlined in the parent guideline. The purpose of a stability study is to establish, based on testing a minimum of three batches of the drug substance or product, a retest period or shelf life and label storage instructions applicable to all future batches manufactured and packaged under similar circumstances. The degree of variability of individual batches affects the confidence that a future production batch will remain within acceptance criteria throughout its retest period or shelf life."}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1E", "text": "Where long-term data are not amenable to statistical analysis, but relevant supporting data are provided, the proposed retest period or shelf life can be up to oneand-a-half times, but should not be more than 6 months beyond, the period covered by long-term data. Relevant supporting data include satisfactory long-term data from development batches that are (1) made with a closely related formulation to, (2) manufactured on a smaller scale than, or (3) packaged in a container closure system similar to, that of the primary stability batches. "}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1E", "text": "If long-term data are amenable to statistical analysis but no analysis is performed, the extent of extrapolation should be the same as when data are not amenable to statistical analysis. However, if a statistical analysis is performed, it can be appropriate to propose a retest period or shelf life of up to twice, but not more than 12 months beyond, the period covered by long-term data, when the proposal is backed by the result of the analysis and relevant supporting data."}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1E", "text": "2.4.2 Significant change at accelerated condition Where significant change* occurs at the accelerated condition, the retest period or shelf life would depend on the outcome of stability testing at the intermediate condition, as well as at the long-term condition. *Note: The following physical changes can be expected to occur at the accelerated condition and would not be considered significant change that calls for intermediate testing if there is no other significant change: "}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1E", "text": "However, if phase separation of a semi-solid dosage form occurs at the accelerated condition, testing at the intermediate condition should be performed. Potential interaction effects should also be considered in establishing that there is no other significant change. 2.4.2.1 No significant change at intermediate condition If there is no significant change at the intermediate condition, extrapolation beyond the period covered by long-term data can be proposed; however, the extent of extrapolation would depend on whether long-term data for the attribute are amenable to statistical analysis. "}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1E", "text": "When the long-term data for an attribute are not amenable to statistical analysis, the proposed retest period or shelf life can be up to 3 months beyond the period covered by long-term data, if backed by relevant supporting data. "}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1E", "text": "When the long-term data for an attribute are amenable to statistical analysis but no analysis is performed, the extent of extrapolation should be the same as when data are not amenable to statistical analysis. However, if a statistical analysis is performed, the proposed retest period or shelf life can be up to one-and-half times, but should not be more than 6 months beyond, the period covered by long-term data, when backed by statistical analysis and relevant supporting data. 2.4.2.2 Significant change at intermediate condition Where significant change occurs at the intermediate condition, the proposed retest period or shelf life should not exceed the period covered by long-term data. In addition, a retest period or shelf life shorter than the period covered by long-term data could be called for. 2.5"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1", "text": "The following guideline outlines the stability data expectations for drug substances and drug products. This guideline is applicable to marketed drug products, including those associated with registration and lifecycle/post-approval changes and, when applicable, master files. These applications are hereafter collectively referred to in this guideline as regulatory submissions. ICH Q1 is a consolidated revision that supersedes the ICH Q1A–F and ICH Q5C guidelines and provides additional guidance on principles relating to stability. 1.2"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1", "text": "The purpose of stability testing is to provide evidence on how the quality of a drug substance or drug product varies with time under the influence of a variety of relevant environmental and physical factors such as temperature, humidity, light, or agitation. This ensures that the drug substance and drug product maintain their quality throughout the shelf life. Stability testing establishes and confirms a re-test period or shelf life for the drug substance or a shelf life for the drug product in the proposed container closure system under the recommended storage conditions. Shelf life may also be referred to as a dating period or an expiration period in some regions. This guideline provides comprehensive guidance to establish stability for all molecule types within its scope and includes recommendations on how science- and risk-based principles 5"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1", "text": "The recommendations may be applicable to drug substance intermediates and drug product intermediates. Intermediates that are stored as part of manufacturing process activities (e.g., unprocessed bulk harvest, granulations) should be evaluated in accordance with Section 9 – Stability Considerations for Processing and Holding Times for Intermediates. For those intermediates that are packaged and stored outside of manufacturing process activities (e.g., an antibody prior to conjugation or a spray-dried dispersion), a holding time may be established, or it may be appropriate to establish a re-test period or shelf life in accordance with the applicable sections of this guideline."}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1", "text": "Annexes are intended to either supplement the guideline with specific guidance on enhanced approaches or to provide product-specific guidance for product types with specific and unique stability considerations. Annex 1 provides guidance on reduced stability protocol design; Annex 2 provides guidance on stability modelling; and Annex 3 provides additional considerations for stability of Advanced Therapy Medicinal Products (ATMPs)."}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1", "text": "Formal stability studies are primary, commitment, ongoing, or product lifecycle stability studies conducted under accelerated, intermediate, or long-term storage conditions to establish or confirm a re-test period or a shelf life. Supportive stability studies are those stability studies that are conducted (as applicable) to support the practical use of the product (including label claims), or a re-test period or a shelf life: photostability, in-use, short-term storage condition studies, and studies to support excursions or modelling. Formal and supportive stability studies and their purposes are described in various sections of this guideline. Guidance is provided on studies"}
+{"index": {"_index": "guidelines"}}
+{"source": "Q1", "text": "This section provides guidance that is intended to be used in conjunction with Section 4 – Selection of Batches to Section 7 – Storage Conditions to establish a formal stability study protocol. Where noted, these sections provide specific guidance for establishing a primary stability study protocol to determine a re-test period or shelf life (refer to Section 13 – Data Evaluation)."}
+{"index": {"_index": "guidelines"}}
+{"source": "Tablet X product sheet", "text": " (written in 2024) - Long-term study: 25 C / 60% RH, testing every 3 months in the first year, every 6 months in the second year, then once a year. Basis: ICH Q1A(R2). - Accelerated study: 40 C / 75% RH for 6 months, testing at 0, 3 and 6 months. Basis: ICH Q1A(R2). - Photostability: one batch exposed to light as described in ICH Q1B. - Shelf life proposal: 24 months, using the statistical evaluation in ICH Q1E. Open question for the regulatory team - The programme cites ICH Q1A(R2), Q1B and Q1E. Check whether these guidelines are still current before the next submission. "}
+
+# ---- Check: the embeddings were made by OpenSearch
+GET guidelines/_search
+{
+  "size": 1,
+  "_source": ["source", "embedding"]
+}
+
+# ---- Keyword search
+GET guidelines/_search?filter_path=hits.hits._score,hits.hits._source,hits.hits.highlight
+{
+  "size": 3,
+  "_source": ["source"],
+  "query": {
+    "match": { "text": "stability testing ICH Q1A(R2)" }
+  },
+  "highlight": { "fields": { "text": {} } }
+}
+
+# ---- Vector search
+GET guidelines/_search?filter_path=hits.hits._score,hits.hits._source
+{
+  "size": 3,
+  "_source": ["source", "text"],
+  "query": {
+    "neural": {
+      "embedding": {
+        "query_text": "how long a medicine stays good in the fridge",
+        "model_id": "PASTE-YOUR-MODEL-ID-HERE",
+        "k": 3
+      }
+    }
+  }
+}
+
+# ---- Step 4: the hybrid search pipeline
+PUT _search/pipeline/hybrid-pipe
+{
+  "phase_results_processors": [
+    {
+      "normalization-processor": {
+        "normalization": { "technique": "min_max" },
+        "combination": {
+          "technique": "arithmetic_mean",
+          "parameters": { "weights": [0.3, 0.7] }
+        }
+      }
+    }
+  ]
+}
+
+# ---- Hybrid search
+GET guidelines/_search?search_pipeline=hybrid-pipe&filter_path=hits.hits._score,hits.hits._source
+{
+  "size": 3,
+  "_source": ["source"],
+  "query": {
+    "hybrid": {
+      "queries": [
+        { "match": { "text": "stability testing ICH Q1A(R2)" } },
+        { "neural": { "embedding": {
+            "query_text": "stability testing ICH Q1A(R2)",
+            "model_id": "PASTE-YOUR-MODEL-ID-HERE", "k": 5 } } }
+      ]
+    }
+  }
+}
