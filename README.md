@@ -25,7 +25,7 @@ The four PDFs are ICH guidelines, © ICH, downloaded from https://database.ich.o
 ## Steps
 
 1. S3: create a bucket `cs446-regdocs-yourname` in us-east-1 and upload the five files in `documents/`.
-2. Bedrock: Knowledge Bases → arrow next to Create Managed KB → Unstructured Vector Store KB. Use your S3 bucket, Titan Text Embeddings V2, and Amazon Neptune Analytics (GraphRAG). Sync, then test it.
+2. Bedrock: Knowledge Bases → arrow next to Create Managed KB → Unstructured Vector Store KB. Use your S3 bucket, Titan Text Embeddings V2, and Amazon Neptune Analytics (GraphRAG). Sync, then click Test, pick Amazon → Nova Pro, and ask a question.
 3. OpenSearch: create the domain `cs446-search` (Standard create, see the slides). Turn on fine-grained access control with a master user (`cs446-admin` and your own password). Access policy: Only use fine-grained access control.
 4. OpenSearch Dashboards (log in as the master user) → Security → Roles → `ml_full_access` → Manage mapping → Backend role `arn:aws:iam::YOUR-ACCOUNT-ID:role/LambdaInvokeOpenSearchMLCommonsRole` → Map.
 5. OpenSearch console → Integrations → Amazon Titan Text Embeddings through Amazon Bedrock → Configure public domain. In CloudFormation: your endpoint with `https://`, Model `amazon.titan-embed-text-v2:0` (the default is v1), acknowledge IAM, Create stack. Copy `ModelId` from the Outputs tab.
