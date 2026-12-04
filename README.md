@@ -28,7 +28,7 @@ The four PDFs are ICH guidelines, © ICH, downloaded from https://database.ich.o
 2. Bedrock: Knowledge Bases → arrow next to Create Managed KB → Unstructured Vector Store KB. Use your S3 bucket, Titan Text Embeddings V2, and Amazon Neptune Analytics (GraphRAG). Sync, then click Test, pick Amazon → Nova Pro, and ask a question.
 3. OpenSearch: create the domain `cs446-search` (Standard create, see the slides). Turn on fine-grained access control with a master user (`cs446-admin` and your own password). Access policy: Only use fine-grained access control.
 4. OpenSearch Dashboards (log in as the master user) → Security → Roles → `ml_full_access` → Manage mapping → Backend role `arn:aws:iam::YOUR-ACCOUNT-ID:role/LambdaInvokeOpenSearchMLCommonsRole` → Map.
-5. OpenSearch console → Integrations → Amazon Titan Text Embeddings through Amazon Bedrock → Configure public domain. In CloudFormation: your endpoint with `https://`, Model `amazon.titan-embed-text-v2:0` (the default is v1), acknowledge IAM, Create stack. Copy `ModelId` from the Outputs tab.
+5. AWS OpenSearch console (not Dashboards, which has its own Integrations page) → left menu → Integrations → Amazon Titan Text Embeddings through Amazon Bedrock → Configure public domain. In CloudFormation: your endpoint with `https://`, Model `amazon.titan-embed-text-v2:0` (the default is v1), acknowledge IAM, Create stack. Copy `ModelId` from the Outputs tab.
 6. Dashboards → Dev Tools: run the requests in `lab/opensearch_devtools_steps.txt` with your ModelId.
 7. Neptune: create the database `cs446-graph` and a notebook, then run the cells in `lab/neptune_notebook_cells.txt`.
 
