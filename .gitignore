@@ -1,2 +1,10 @@
 .DS_Store
 .env
+*.pptx
+# optional CloudShell files, kept locally only
+lab/connector.json
+lab/model.json
+lab/iam_permission_policy.json
+lab/iam_trust_policy.json
+lab/opensearch_access_policy.json
+lab/os_signed.py

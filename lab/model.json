@@ -1,6 +1,0 @@
-{
-  "name": "titan-embed-v2",
-  "function_name": "remote",
-  "description": "Titan V2 embeddings via Bedrock",
-  "connector_id": "PASTE-YOUR-CONNECTOR-ID-HERE"
-}

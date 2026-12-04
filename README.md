@@ -7,7 +7,7 @@ Amazon OpenSearch finds relevant passages. Amazon Neptune follows relationships.
 | Folder | What is in it |
 |---|---|
 | `documents/` | The five files for the S3 bucket (Step 0) |
-| `lab/` | The Dev Tools steps and the Neptune notebook cells. (`os_signed.py`, `connector.json`, `model.json` and the IAM/access-policy JSON files are an optional CloudShell alternative to the CloudFormation step.) |
+| `lab/` | `opensearch_devtools_steps.txt` (Dev Tools requests) and `neptune_notebook_cells.txt` (Neptune notebook cells) |
 | `slides/` | The lecture slides as PDF |
 
 ## The documents
@@ -20,7 +20,7 @@ Amazon OpenSearch finds relevant passages. Amazon Neptune follows relationships.
 | `ICH_Q1_Step4_FinalGuideline_2026.pdf` | ICH Q1: the new guideline that replaces them (2026) |
 | `tabletx_product_sheet.txt` | Tablet X stability programme (fictional, written for this class) |
 
-The four PDFs are ICH guidelines, © ICH, downloaded from https://database.ich.org (links in `documents/DOWNLOAD_LINKS.txt`). ICH allows its guidelines to be reproduced and shared with the ICH copyright acknowledged.
+The four PDFs are ICH guidelines, © ICH, downloaded from https://database.ich.org. ICH allows its guidelines to be reproduced and shared with the ICH copyright acknowledged.
 
 ## Steps
 
